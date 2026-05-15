@@ -5,14 +5,14 @@ import { getStorage } from "firebase/storage";
 import { getAnalytics, isSupported } from "firebase/analytics";
 
 const firebaseConfig = {
-    apiKey: "AIzaSyDnqN2uCJF4hqi0dRJS6IrT7P7j0aqEJLc",
-    authDomain: "gym-ai-coach-f7d17.firebaseapp.com",
-    projectId: "gym-ai-coach-f7d17",
-    storageBucket: "gym-ai-coach-f7d17.firebasestorage.app",
-    messagingSenderId: "27411883749",
-    appId: "1:27411883749:web:c3b0da000afd800b72d60c",
-    measurementId: "G-K70NXHYXBN"
-  };
+  apiKey: process.env.NEXT_PUBLIC_FIREBASE_API_KEY,
+  authDomain: process.env.NEXT_PUBLIC_FIREBASE_AUTH_DOMAIN,
+  projectId: process.env.NEXT_PUBLIC_FIREBASE_PROJECT_ID,
+  storageBucket: process.env.NEXT_PUBLIC_FIREBASE_STORAGE_BUCKET,
+  messagingSenderId: process.env.NEXT_PUBLIC_FIREBASE_MESSAGING_SENDER_ID,
+  appId: process.env.NEXT_PUBLIC_FIREBASE_APP_ID,
+  measurementId: process.env.NEXT_PUBLIC_FIREBASE_MEASUREMENT_ID
+};
 // Initialize Firebase (Prevents multiple initializations)
 const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
 
